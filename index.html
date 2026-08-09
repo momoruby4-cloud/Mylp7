@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kotatsu Edit | Japanese Low-Table Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f5ee;
+    --ink:#2b2f26;
+    --ink-soft:#6d7266;
+    --hairline:rgba(43,47,38,0.13);
+    --gold:#b39a63;
+
+    /* 01 — Azumaya chabudai table: misty sage */
+    --sage-1:#eef2e9;
+    --sage-2:#e1e9d8;
+    --sage-line:#c9d4bd;
+    --sage-text:#4b5c40;
+
+    /* 02 — Yamazen kotatsu heater table: deeper pine */
+    --pine-1:#e9efe6;
+    --pine-2:#d9e5d6;
+    --pine-line:#bdd0ba;
+    --pine-text:#3d5b45;
+
+    /* 03 — kotatsu futon comforters: warm bamboo tea */
+    --tea-1:#f1efdf;
+    --tea-2:#e9e6cc;
+    --tea-line:#d8d3ab;
+    --tea-text:#6c6231;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', -apple-system, 'Hiragino Sans', sans-serif;
+    font-weight:400;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;width:100%;height:auto;}
+  .img-frame img{ width:100%; height:100%; object-fit:cover; }
+  a.btn:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .serif{ font-family:'Shippori Mincho', serif; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  /* ---------------- Masthead ---------------- */
+  .masthead{
+    padding:22px 0;
+    text-align:center;
+    border-bottom:1px solid var(--hairline);
+  }
+  .masthead .kicker{
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.34em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------------- Hero ---------------- */
+  header.hero{
+    position:relative;
+    padding:100px 0 84px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .kanji-watermark{
+    position:absolute;
+    top:-40px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Shippori Mincho', serif;
+    font-size:min(46vw, 420px);
+    line-height:1;
+    color:var(--ink);
+    opacity:0.045;
+    pointer-events:none;
+    user-select:none;
+  }
+  .hero .wrap{ position:relative; z-index:1; }
+  .hero .eyebrow{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:26px;
+  }
+  h1.headline{
+    font-family:'Shippori Mincho', serif;
+    font-weight:500;
+    font-size:clamp(34px, 6.5vw, 62px);
+    line-height:1.25;
+    margin:0;
+    letter-spacing:0.01em;
+  }
+  .headline-jp{
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin:24px 0 0;
+  }
+  .subcopy{
+    max-width:480px;
+    margin:26px auto 0;
+    font-size:15.5px;
+    color:var(--ink-soft);
+  }
+  .hero-rule{
+    width:44px;
+    height:1px;
+    background:var(--gold);
+    margin:38px auto 0;
+    opacity:0.7;
+  }
+
+  /* ---------------- Intro ---------------- */
+  .intro{ padding:0 0 70px; text-align:center; }
+  .intro p{
+    margin:0 auto;
+    max-width:520px;
+    font-size:13.5px;
+    letter-spacing:0.01em;
+    color:var(--ink-soft);
+    font-style:italic;
+    font-family:'Shippori Mincho', serif;
+  }
+
+  /* ---------------- Product sections ---------------- */
+  .spread{ position:relative; padding:84px 0; overflow:hidden; }
+  .spread.sage{ background:linear-gradient(180deg, var(--sage-1) 0%, var(--sage-2) 100%); }
+  .spread.pine{ background:linear-gradient(180deg, var(--pine-1) 0%, var(--pine-2) 100%); }
+  .spread.tea{  background:linear-gradient(180deg, var(--tea-1) 0%, var(--tea-2) 100%); }
+
+  .spread .kanji-corner{
+    position:absolute;
+    top:-6%;
+    right:-4%;
+    font-family:'Shippori Mincho', serif;
+    font-size:min(38vw, 300px);
+    line-height:1;
+    color:var(--ink);
+    opacity:0.05;
+    pointer-events:none;
+  }
+
+  .spread-grid{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:40px;
+    align-items:center;
+  }
+
+  .img-frame{
+    aspect-ratio:4/3;
+    overflow:hidden;
+  }
+  .spread.sage .img-frame{ background:rgba(201,212,189,0.55); border:1px solid var(--sage-line); }
+  .spread.pine .img-frame{ background:rgba(189,208,186,0.55); border:1px solid var(--pine-line); }
+  .spread.tea  .img-frame{ background:rgba(216,211,171,0.55); border:1px solid var(--tea-line); }
+
+  .index-tag{
+    font-family:'Shippori Mincho', serif;
+    font-weight:500;
+    font-size:15px;
+    letter-spacing:0.03em;
+    margin-bottom:16px;
+  }
+  .spread.sage .index-tag{ color:var(--sage-text); }
+  .spread.pine .index-tag{ color:var(--pine-text); }
+  .spread.tea  .index-tag{ color:var(--tea-text); }
+
+  .product-name{
+    font-family:'Work Sans', sans-serif;
+    font-weight:700;
+    font-size:clamp(22px, 2.6vw, 28px);
+    letter-spacing:0.01em;
+    line-height:1.3;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .jp-name{
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:0.03em;
+    color:var(--ink-soft);
+    margin:0 0 22px;
+  }
+
+  .badge-row{ display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; }
+  .badge{
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    padding:7px 13px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.55);
+  }
+  .spread.sage .badge{ color:var(--sage-text); border:1px solid var(--sage-line); }
+  .spread.pine .badge{ color:var(--pine-text); border:1px solid var(--pine-line); }
+  .spread.tea  .badge{ color:var(--tea-text); border:1px solid var(--tea-line); }
+
+  .desc{
+    font-size:14.5px;
+    letter-spacing:0.01em;
+    color:#33362d;
+    margin:0 0 22px;
+    max-width:460px;
+  }
+  .desc strong{ font-weight:700; color:var(--ink); }
+
+  .note{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    font-size:12px;
+    line-height:1.6;
+    color:#6a6552;
+    background:rgba(255,255,255,0.55);
+    border:1px solid var(--tea-line);
+    border-radius:3px;
+    padding:12px 14px;
+    max-width:460px;
+    margin:0 0 26px;
+  }
+  .note .mark{ font-weight:700; color:var(--tea-text); flex-shrink:0; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:15px 26px;
+    text-decoration:none;
+    font-family:'Work Sans', sans-serif;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    border-radius:2px;
+    background:transparent;
+    transition:background 0.25s ease, color 0.25s ease;
+  }
+  .btn svg{ width:12px; height:12px; flex-shrink:0; }
+  .spread.sage .btn{ color:var(--sage-text); border:1px solid var(--sage-text); }
+  .spread.sage .btn:hover{ background:var(--sage-text); color:#fff; }
+  .spread.pine .btn{ color:var(--pine-text); border:1px solid var(--pine-text); }
+  .spread.pine .btn:hover{ background:var(--pine-text); color:#fff; }
+  .spread.tea .btn{ color:var(--tea-text); border:1px solid var(--tea-text); }
+  .spread.tea .btn:hover{ background:var(--tea-text); color:#fff; }
+
+  @media (min-width:640px){
+    .spread-grid{ grid-template-columns:0.85fr 1fr; gap:48px; }
+    .spread-grid.reverse .img-frame{ order:2; }
+    .btn{ width:auto; padding:16px 34px; }
+  }
+
+  /* ---------------- Futon duo (section 03 sub-cards) ---------------- */
+  .duo-heading{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .duo-heading .index-tag{ margin-bottom:14px; }
+  .duo-heading h2{
+    font-family:'Work Sans', sans-serif;
+    font-weight:700;
+    font-size:clamp(22px,2.8vw,28px);
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .duo-heading p{
+    max-width:520px;
+    margin:0 auto;
+    font-size:14px;
+    color:#4a4a3c;
+  }
+
+  .duo-grid{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+  .duo-card{
+    background:rgba(255,255,255,0.55);
+    border:1px solid var(--tea-line);
+    padding:26px 24px 28px;
+    border-radius:3px;
+  }
+  .duo-card .img-frame{ aspect-ratio:5/4; margin-bottom:20px; }
+  .duo-card h3{
+    font-family:'Work Sans', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+  .duo-card .jp-tag{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--tea-text);
+    margin-bottom:14px;
+  }
+  .duo-card p.desc{ font-size:13.5px; margin-bottom:20px; }
+
+  @media (min-width:640px){
+    .duo-grid{ grid-template-columns:1fr 1fr; gap:28px; }
+  }
+
+  /* ---------------- Ritual closing ---------------- */
+  .ritual{ position:relative; text-align:center; padding:90px 24px; }
+  .ritual .rule{ width:1px; height:38px; background:var(--gold); opacity:0.6; margin:0 auto 28px; }
+  .ritual p{
+    font-family:'Shippori Mincho', serif;
+    font-weight:400;
+    font-size:clamp(19px, 3vw, 27px);
+    max-width:460px; margin:0 auto; line-height:1.6; color:var(--ink);
+  }
+
+  /* ---------------- Footer ---------------- */
+  footer{ padding:44px 0 54px; text-align:center; border-top:1px solid var(--hairline); }
+  footer .fname{
+    font-family:'Shippori Mincho', serif; font-weight:500;
+    font-size:14.5px; letter-spacing:0.04em; color:var(--ink); margin-bottom:10px;
+  }
+  footer .fnote{
+    font-size:11px; letter-spacing:0.01em; max-width:360px;
+    margin:0 auto; color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead"><span class="kicker">The Kotatsu Edit &middot; Japanese Living</span></div>
+
+<header class="hero">
+  <div class="kanji-watermark">和</div>
+  <div class="wrap">
+    <span class="eyebrow">Low-Table Japanese Furniture</span>
+    <h1 class="headline">Slow down.<br>Sit low. Stay warm.</h1>
+    <p class="headline-jp">畳の暮らしを、あなたの部屋に。</p>
+    <p class="subcopy">Three low-table essentials rooted in Japanese home life &mdash; a folding chabudai table, a heated kotatsu table, and the futon comforters that complete the ritual.</p>
+    <div class="hero-rule"></div>
+  </div>
+</header>
+
+<div class="intro">
+  <div class="wrap">
+    <p>&ldquo;Sitting low changes the pace of a room. These three pieces bring that quieter, grounded way of gathering into any home.&rdquo;</p>
+  </div>
+</div>
+
+<!-- ============ 01 — AZUMAYA Folding Chabudai Table (sage) ============ -->
+<section class="spread sage">
+  <div class="kanji-corner">座</div>
+  <div class="wrap">
+    <div class="spread-grid">
+      <div class="img-frame">
+        <img
+          src="azumaya-table.jpg"
+          alt="AZUMAYA TAC-229WAL walnut veneer folding chabudai table, shown open and folded flat">
+      </div>
+      <div>
+        <div class="index-tag">Edit N&deg; 01 &mdash; The Folding Table</div>
+        <h2 class="product-name">AZUMAYA Folding Legs Table<br>Walnut Veneer Chabudai (TAC-229WAL)</h2>
+        <p class="jp-name">折りたたみ脚付き座卓 &middot; ウォールナット突板</p>
+        <div class="badge-row">
+          <span class="badge">Folds to 3.5&Prime; Thick</span>
+          <span class="badge">Seats up to 4</span>
+          <span class="badge">Walnut Veneer</span>
+        </div>
+        <p class="desc">Fold the legs flat and this table slides under a sofa or bed in seconds &mdash; a rare kind of space-saving that never feels temporary. At 41.3&Prime; wide and 14&Prime; tall, it comfortably seats four on floor cushions with room to spare, while the walnut veneer top carries a grain that's unique to every piece and only looks better with age.</p>
+        <div class="note">
+          <span class="mark">&#9679;</span>
+          <span>A Japanese-brand design (Azumaya) with quality control by Azumaya Japan; the walnut veneer top and legs are sourced internationally rather than fully Japan-manufactured. Backed by 897 reviews and a 4.7 rating &mdash; the longest track record in this category on Amazon US.</span>
+        </div>
+        <a class="btn" href="https://amzn.to/4by3ncc" target="_blank" rel="noopener sponsored" data-product="azumaya-tac-229wal-chabudai-table">
+          View on Amazon
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — YAMAZEN Kotatsu Heater Table (pine) ============ -->
+<section class="spread pine">
+  <div class="kanji-corner">炬</div>
+  <div class="wrap">
+    <div class="spread-grid reverse">
+      <div>
+        <div class="index-tag">Edit N&deg; 02 &mdash; The Heated Table</div>
+        <h2 class="product-name">YAMAZEN Casual Kotatsu<br>75cm Square Heater Table</h2>
+        <p class="jp-name">こたつ用天板 &middot; 電気ヒーターテーブル</p>
+        <div class="badge-row">
+          <span class="badge">Reversible Top</span>
+          <span class="badge">Adjustable Heat</span>
+          <span class="badge">Direct from Japan</span>
+        </div>
+        <p class="desc">A kotatsu isn't a space heater &mdash; it's a piece of furniture that turns cold evenings into an occasion to gather. Sized for compact living, the tabletop flips to give you two finishes in one table, an in-line switch makes adjusting warmth effortless, and a built-in cord box keeps things tidy so it doubles as a regular table once the season changes. For most American homes, this is a first encounter with "floor heating furniture" &mdash; and it tends to become the centerpiece of the room.</p>
+        <a class="btn" href="https://amzn.to/4fJb8yA" target="_blank" rel="noopener sponsored" data-product="yamazen-esk-751-kotatsu-table">
+          View on Amazon
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="img-frame">
+        <img
+          src="yamazen-kotatsu.jpg"
+          alt="YAMAZEN ESK-751 black square kotatsu heater table">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 — Kotatsu Futon Comforters (tea, two options) ============ -->
+<section class="spread tea">
+  <div class="kanji-corner">織</div>
+  <div class="wrap">
+    <div class="duo-heading">
+      <div class="index-tag">Edit N&deg; 03 &mdash; The Futon Comforter</div>
+      <h2>Kotatsu Futon, Made in Japan</h2>
+      <p>The comforter is what seals in the warmth &mdash; and completes the kotatsu ritual. Two Japan-made options, both cut for a 75&ndash;80cm square kotatsu.</p>
+    </div>
+
+    <div class="duo-grid">
+      <div class="duo-card">
+        <div class="img-frame">
+          <img
+            src="fuli-shijira.jpg"
+            alt="FULI Japanese kotatsu blanket in shijira weave, draped over a kotatsu table">
+        </div>
+        <h3>FULI Japanese Kotatsu Blanket</h3>
+        <div class="jp-tag">100% Cotton Shijira Weave &middot; Made in Japan</div>
+        <p class="desc">Woven with the shijira technique that gives Japanese cotton its signature crinkled texture, this comforter breathes rather than traps heat, staying comfortable even after hours under the table. A quietly textural, distinctly Japanese alternative to the synthetic throws most kotatsu comforters are made from.</p>
+        <a class="btn" href="https://amzn.to/3Sj3a66" target="_blank" rel="noopener sponsored" data-product="fuli-kotatsu-blanket-shijira">
+          View on Amazon
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="duo-card">
+        <div class="img-frame">
+          <img
+            src="emoor-futon.jpg"
+            alt="EMOOR washable kotatsu futon comforter, cream quilted body with brown cover">
+        </div>
+        <h3>EMOOR Washable Kotatsu Futon</h3>
+        <div class="jp-tag">Made in Japan &middot; Fully Washable</div>
+        <p class="desc">Crafted at a Japanese futon workshop, this comforter is built for everyday use &mdash; machine-washable so it stays fresh through a full winter of gatherings. The uncovered square-type design fits cleanly under most kotatsu tables without bulk, letting the tailoring quality speak for itself.</p>
+        <a class="btn" href="https://amzn.to/4hRJKzE" target="_blank" rel="noopener sponsored" data-product="emoor-kotatsu-futon-washable">
+          View on Amazon
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ritual">
+  <div class="rule"></div>
+  <p>A low table, a warm center, a slower evening &mdash; the quiet comfort of a Japanese room, wherever you live.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">The Kotatsu Edit</div>
+    <p class="fnote">Curated picks from Japanese home goods. Prices, availability, and manufacturing details are subject to change on Amazon &mdash; please confirm current listing details before purchase.</p>
+    <p class="fnote">As an Amazon Associate I earn from qualifying purchases.</p>
+  </div>
+</footer>
+
+</body>
+</html>
